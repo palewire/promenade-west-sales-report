@@ -25,4 +25,4 @@ class Building(models.Model):
 
     @property
     def raw_data_url(self):
-        return f'https://www.dlxco.com/property/getproperty/name/R-Listing/value/240/building/{self.id}'
+        return f"https://www.dlxco.com/property/getproperty/name/R-Listing/value/240/building/{self.id}"
