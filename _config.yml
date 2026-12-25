@@ -1,0 +1,13 @@
+# GitHub Pages (legacy Jekyll build) publishes every file in the repo root.
+# The site is only the rendered README, so keep project tooling files off it.
+exclude:
+  - AGENTS.md
+  - CODE_OF_CONDUCT.md
+  - CONTRIBUTING.md
+  - Makefile
+  - SECURITY.md
+  - pyproject.toml
+  - uv.lock
+  - zizmor.yml
+  - scripts
+  - tests
