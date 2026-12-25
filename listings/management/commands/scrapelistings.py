@@ -1,14 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
-from listings.models import Listing
 from django.core.management.base import BaseCommand
-from dateutil.parser import parse as dateparse
+
+from listings.models import Listing
 
 
 class Command(BaseCommand):
-
     def handle(self, *args, **kwargs):
-        print(f"Scraping listings for Promenade West")
+        print("Scraping listings for Promenade West")
 
         print(f"Flushing {Listing.objects.count()} records from the database")
         Listing.objects.all().delete()
@@ -27,7 +26,7 @@ class Command(BaseCommand):
             try:
                 parsed_li = self.parse_li(raw_li)
             except Exception:
-                print("Count not parse\n {}".format(raw_li))
+                print(f"Count not parse\n {raw_li}")
                 continue
 
             # Save them to the database
@@ -48,21 +47,20 @@ class Command(BaseCommand):
 
     def parse_li(self, li):
         parts = li.a.text.split()
-        if parts[1].strip() == '-':
-            return dict(
-                url=li.a['href'],
-                unit='',
-                price=self.safe_price(parts[2]),
-                bedrooms=self.safe_beds(parts[4]),
-                bathrooms=self.safe_baths(parts[4]),
-                square_feet=self.safe_sqft(parts[5])
-            )
-        else:
-            return dict(
-                url=li.a['href'],
-                unit=parts[1].strip(),
-                price=self.safe_price(parts[3]),
-                bedrooms=self.safe_beds(parts[5]),
-                bathrooms=self.safe_baths(parts[5]),
-                square_feet=self.safe_sqft(parts[6])
-            )
+        if parts[1].strip() == "-":
+            return {
+                "url": li.a["href"],
+                "unit": "",
+                "price": self.safe_price(parts[2]),
+                "bedrooms": self.safe_beds(parts[4]),
+                "bathrooms": self.safe_baths(parts[4]),
+                "square_feet": self.safe_sqft(parts[5]),
+            }
+        return {
+            "url": li.a["href"],
+            "unit": parts[1].strip(),
+            "price": self.safe_price(parts[3]),
+            "bedrooms": self.safe_beds(parts[5]),
+            "bathrooms": self.safe_baths(parts[5]),
+            "square_feet": self.safe_sqft(parts[6]),
+        }

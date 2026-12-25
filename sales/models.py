@@ -1,12 +1,13 @@
 from django.db import models
-from .managers import SaleManager
+
 from buildings.models import Building
+
+from .managers import SaleManager
 
 
 class Sale(models.Model):
-    """
-    The sale of a unit in a building.
-    """
+    """The sale of a unit in a building."""
+
     # About the unit
     building = models.ForeignKey(Building, on_delete=models.CASCADE)
     url = models.CharField(max_length=2000, unique=True)
@@ -34,11 +35,13 @@ class Sale(models.Model):
 
     def pretty_price(self):
         return f"${self.price:,.0f}"
+
     pretty_price.short_description = "price"
     pretty_price.admin_order_field = "price"
 
     def pretty_square_feet(self):
         return f"{self.square_feet:,.0f}"
+
     pretty_square_feet.short_description = "square feet"
     pretty_square_feet.admin_order_field = "square_feet"
 
@@ -47,4 +50,5 @@ class Sale(models.Model):
 
     def pretty_price_per_sqft(self):
         return f"${self.price_per_sqft():,.0f}"
+
     pretty_price_per_sqft.short_description = "price per square foot"

@@ -4,29 +4,35 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Pending',
+            name="Pending",
             fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('url', models.CharField(max_length=2000, unique=True)),
-                ('unit', models.CharField(max_length=100)),
-                ('square_feet', models.IntegerField()),
-                ('bedrooms', models.IntegerField(null=True)),
-                ('bathrooms', models.IntegerField(null=True)),
-                ('date', models.DateField()),
-                ('price', models.FloatField()),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('updated', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.AutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("url", models.CharField(max_length=2000, unique=True)),
+                ("unit", models.CharField(max_length=100)),
+                ("square_feet", models.IntegerField()),
+                ("bedrooms", models.IntegerField(null=True)),
+                ("bathrooms", models.IntegerField(null=True)),
+                ("date", models.DateField()),
+                ("price", models.FloatField()),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("updated", models.DateTimeField(auto_now=True)),
             ],
             options={
-                'ordering': ('-price',),
+                "ordering": ("-price",),
             },
         ),
     ]

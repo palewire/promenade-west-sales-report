@@ -1,6 +1,5 @@
 def percentage_change(old_value, new_value, multiply=True, fail_silently=True):
-    """
-    Accepts two integers, an old and a new number,
+    """Accepts two integers, an old and a new number,
     and then measures the percent change between them.
     The change between the two numbers is determined
     and then divided into the original figure.
@@ -20,7 +19,7 @@ def percentage_change(old_value, new_value, multiply=True, fail_silently=True):
     """
     change = new_value - old_value
     try:
-        percentage_change = (change / float(old_value))
+        percentage_change = change / float(old_value)
         if multiply:
             percentage_change = percentage_change * 100
         return percentage_change
@@ -29,5 +28,4 @@ def percentage_change(old_value, new_value, multiply=True, fail_silently=True):
         if fail_silently:
             return None
         # but otherwise shout it all out
-        else:
-            raise ZeroDivisionError("Sorry. You can't divide into zero.")
+        raise ZeroDivisionError("Sorry. You can't divide into zero.")

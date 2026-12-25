@@ -1,14 +1,15 @@
 import time
+
 import requests
 from bs4 import BeautifulSoup
-from sales.models import Sale
-from buildings.models import Building
-from django.core.management.base import BaseCommand
 from dateutil.parser import parse as dateparse
+from django.core.management.base import BaseCommand
+
+from buildings.models import Building
+from sales.models import Sale
 
 
 class Command(BaseCommand):
-
     def handle(self, *args, **kwargs):
         building_list = Building.objects.all()
         print(f"Scraping sales for {len(building_list)} buildings")
@@ -16,7 +17,9 @@ class Command(BaseCommand):
             print(f"Scraping sales for {building}")
 
             # Request the data
-            payload = dict(building_url="the-promenade-west-lofts-condos-for-sale-lease-downtown-losangeles")
+            payload = {
+                "building_url": "the-promenade-west-lofts-condos-for-sale-lease-downtown-losangeles"
+            }
             r = requests.post(building.raw_data_url, data=payload)
 
             # Parse out the listings
@@ -29,11 +32,11 @@ class Command(BaseCommand):
                 try:
                     parsed_li = self.parse_li(raw_li)
                 except Exception:
-                    print("Count not parse\n {}".format(raw_li))
+                    print(f"Count not parse\n {raw_li}")
 
                 # Reconcile them with the database
                 try:
-                    obj = Sale.objects.get(url=parsed_li['url'])
+                    obj = Sale.objects.get(url=parsed_li["url"])
                     print(f"Sale of {obj} already logged")
                     for attr, value in parsed_li.items():
                         current_value = getattr(obj, attr)
@@ -43,7 +46,7 @@ class Command(BaseCommand):
                             obj.save()
                 except Sale.DoesNotExist:
                     print(f"Creating sale for {parsed_li['url']}")
-                    parsed_li['building'] = building
+                    parsed_li["building"] = building
                     obj = Sale.objects.create(**parsed_li)
                     print(f"Created {obj}")
 
@@ -64,12 +67,12 @@ class Command(BaseCommand):
 
     def parse_li(self, li):
         parts = li.a.text.split()
-        return dict(
-            url=li.a['href'],
-            unit=parts[1].strip(),
-            price=self.safe_price(parts[3]),
-            date=dateparse(parts[4]).date(),
-            bedrooms=self.safe_beds(parts[5]),
-            bathrooms=self.safe_baths(parts[5]),
-            square_feet=self.safe_sqft(parts[6])
-        )
+        return {
+            "url": li.a["href"],
+            "unit": parts[1].strip(),
+            "price": self.safe_price(parts[3]),
+            "date": dateparse(parts[4]).date(),
+            "bedrooms": self.safe_beds(parts[5]),
+            "bathrooms": self.safe_baths(parts[5]),
+            "square_feet": self.safe_sqft(parts[6]),
+        }

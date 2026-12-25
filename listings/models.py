@@ -1,11 +1,11 @@
 from django.db import models
+
 from .managers import ListingManager
 
 
 class Listing(models.Model):
-    """
-    The listing of a unit in Promenade West.
-    """
+    """The listing of a unit in Promenade West."""
+
     # About the unit
     url = models.CharField(max_length=2000, unique=True)
     unit = models.CharField(max_length=100)
@@ -31,11 +31,13 @@ class Listing(models.Model):
 
     def pretty_price(self):
         return f"${self.price:,.0f}"
+
     pretty_price.short_description = "price"
     pretty_price.admin_order_field = "price"
 
     def pretty_square_feet(self):
         return f"{self.square_feet:,.0f}"
+
     pretty_square_feet.short_description = "square feet"
     pretty_square_feet.admin_order_field = "square_feet"
 
@@ -44,4 +46,5 @@ class Listing(models.Model):
 
     def pretty_price_per_sqft(self):
         return f"${self.price_per_sqft():,.0f}"
+
     pretty_price_per_sqft.short_description = "price per square foot"
